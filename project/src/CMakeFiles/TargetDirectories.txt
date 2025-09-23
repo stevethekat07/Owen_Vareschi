@@ -1,0 +1,2 @@
+/home/student/workspace/project/src/build/CMakeFiles/edit_cache.dir
+/home/student/workspace/project/src/build/CMakeFiles/rebuild_cache.dir
