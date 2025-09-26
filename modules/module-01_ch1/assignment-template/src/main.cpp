@@ -4,7 +4,7 @@
 
 int main() {
   // TODO: Print "Hello, World!" to the console
-  std::cout << "Hello, world!" << std::endl;
+  printf("Hello, world!");
   // TODO: Prompt user for their name
   std::cout << "What is your name?" << std::endl;
   // TODO: Read the user's name
