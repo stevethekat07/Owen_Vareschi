@@ -1,0 +1,2 @@
+/home/student/workspace/assignments/csci330_owen_vareschi/week04/build/CMakeFiles/edit_cache.dir
+/home/student/workspace/assignments/csci330_owen_vareschi/week04/build/CMakeFiles/rebuild_cache.dir
