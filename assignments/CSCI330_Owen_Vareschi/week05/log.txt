@@ -1,0 +1,15 @@
+System initialized.
+ERROR: Disk not found.
+[File] System started successfully.
+[File] ERROR: Low memory warning.
+System initialized.
+ERROR: Disk not found.
+System initialized.
+ERROR: Disk not found.
+[File] System started successfully.
+[File] ERROR: Low memory warning.
+[File] Application started
+[File] Doing important work...
+[File] ERROR: Something went wrong!
+[File] Recovered from error
+[File] Application finished
