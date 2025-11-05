@@ -11,3 +11,4 @@ struct KeyInfo {
 KeyInfo generateKey();
 
 #endif
+//

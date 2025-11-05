@@ -13,7 +13,7 @@ static const string chars =
 static mt19937 rng(static_cast<unsigned int>(time(nullptr)));
 static int length = 50;
 
-// IL rule aka #1
+// il rule aka #1
 void applyRuleIL(string& key) {
   key = string(length, '\0');
   uniform_int_distribution<int> posDist(0, length - 2);
@@ -98,3 +98,4 @@ KeyInfo generateKey() {
 
   return info;
 }
+//

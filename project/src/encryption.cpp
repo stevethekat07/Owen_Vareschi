@@ -31,7 +31,7 @@ void performCaesarCipher(string& content, int shift) {
 static const vector<pair<string, int>> detectionPatterns = {{"IL", 1},
                                                             {"KE", 2}};
 
-// Rule detect
+// rule detect
 int detectRule(const string& key) {
   for (const auto& pattern : detectionPatterns) {
     if (key.find(pattern.first) != string::npos) {
@@ -112,3 +112,4 @@ void printHistory() {
     cout << i + 1 << ". " << encryptionHistory[i] << endl;
   }
 }
+//
