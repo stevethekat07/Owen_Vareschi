@@ -4,7 +4,6 @@
 #include <fstream>
 #include <iostream>
 #include <string>
-#include <vector>
 
 #include "key.h"
 
@@ -24,18 +23,16 @@ int getShiftForRule(int rule, bool encrypt) {
       break;
     default:
       baseShift = 0;
-      break;
   }
   return encrypt ? baseShift : -baseShift;
 }
 
-bool performCaesarCipher(string& content, int shift) {
+void performCaesarCipher(string& content, int shift) {
   for (char& ch : content) {
     if (ch >= 32 && ch <= 126) {
       ch = static_cast<char>(32 + (ch - 32 + shift + 95) % 95);
     }
   }
-  return true;
 }
 
 int detectRule(const string& key) {
@@ -48,49 +45,51 @@ int detectRule(const string& key) {
 bool encryptFile(const string& filename, bool encrypt) {
   ifstream inFile(filename, ios::binary);
   if (!inFile) {
-    cerr << "Error: Could not open file '" << filename << "'" << endl;
+    cerr << "Error: Could not open file\n";
     return false;
   }
 
   string content((istreambuf_iterator<char>(inFile)), {});
   inFile.close();
 
+  int rule = 0;
   int shift = 0;
 
   if (encrypt) {
     KeyInfo keyInfo = generateKey();
-    content = keyInfo.key + content;
+
+    content.insert(content.begin(), static_cast<char>(keyInfo.rule));
+
     shift = getShiftForRule(keyInfo.rule, true);
-    cout << "Rule used: " << keyInfo.rule << " with shift " << shift << endl;
+
+    cout << "Encryption key:\n" << keyInfo.key << endl;
+    cout << "Rule used: " << keyInfo.rule << endl;
+
   } else {
-    if (content.size() < 50) {
-      cerr << "Error: Cannot decrypt — file too short to contain a valid key."
-           << endl;
+    if (content.empty()) {
+      cerr << "Error: File too short\n";
       return false;
     }
 
-    string keyPart = content.substr(0, 50);
-    int rule = detectRule(keyPart);
-    if (rule == 0) {
-      cerr << "Error: Cannot decrypt — valid encryption key not found." << endl;
+    rule = static_cast<unsigned char>(content[0]);
+    content.erase(content.begin());
+
+    string userKey;
+    cout << "Enter decryption key: ";
+    cin >> userKey;
+
+    if (detectRule(userKey) != rule) {
+      cerr << "Error: Invalid key\n";
       return false;
     }
 
     shift = getShiftForRule(rule, false);
-    cout << "Detected key rule: " << rule << " with shift " << shift << endl;
-
-    content = content.substr(50);
   }
 
   performCaesarCipher(content, shift);
 
   string outName = (encrypt ? "encrypted_" : "decrypted_") + filename;
   ofstream outFile(outName, ios::binary);
-  if (!outFile) {
-    cerr << "Error: Could not write to file '" << outName << "'" << endl;
-    return false;
-  }
-
   outFile << content;
   outFile.close();
 
